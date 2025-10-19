@@ -1,0 +1,33 @@
+Issue Id,Issue Type,Summary,Description,Epic Name,Epic Link,Parent Id,Sprint,Story Points,Labels,Components
+E1,Epic,Authentication & User Access,"Implémentation complète du module d’authentification incluant les logins, tokens et sécurité.",Authentication & User Access,,,,,,
+E2,Epic,Inventory Management,"Développement du module de gestion et de suivi des stocks avec notifications en temps réel.",Inventory Management,,,,,,
+E3,Epic,Inventory Monitoring & Alerts,"Détection et gestion des seuils critiques, alertes, et visualisation de l’état des stocks.",Inventory Monitoring & Alerts,,,,,,
+E4,Epic,Price Spike & Fraud Detection,"Détection d’anomalies dans les prix fournisseurs et prévention des fraudes.",Price Spike & Fraud Detection,,,,,,
+S1,Story,US-02 – User Can Log In,"En tant qu’utilisateur, je veux pouvoir me connecter avec mon email, mon mot de passe ou via un compte social afin d’accéder à mon espace personnel.",,E1,,Sprint 1,,sprint-1,
+ST1,Sub-task,Design login form,"Créer le formulaire de connexion avec champs email et mot de passe.",,,S1,Sprint 1,,sprint-1,Frontend
+ST2,Sub-task,Implement OAuth 2.0 login,"Intégrer la connexion via Google, LinkedIn, Facebook.",,,S1,Sprint 1,,sprint-1,Backend
+ST3,Sub-task,Token-based authentication,"Implémenter Access & Refresh tokens (expiration 60 minutes).",,,S1,Sprint 1,,sprint-1,Backend
+ST4,Sub-task,Add reCAPTCHA + lockout,"Ajouter reCAPTCHA et blocage après 3 tentatives échouées.",,,S1,Sprint 1,,sprint-1,Security
+ST5,Sub-task,Reversible login functionality,"Permettre la déconnexion et reconnexion sécurisée.",,,S1,Sprint 1,,sprint-1,Backend
+ST6,Sub-task,Shared component – Captcha,"Créer un composant Captcha réutilisable dans le frontend.",,,S1,Sprint 1,,sprint-1,Frontend
+S2,Story,Core Inventory Management,"En tant qu’administrateur, je veux gérer les ingrédients (ajouter, modifier, supprimer) et suivre leur stock en temps réel pour assurer la disponibilité des produits.",,E2,,Sprint 2,,sprint-2,
+ST7,Sub-task,INV-BE-01: CRUD APIs for inventory,"Développer les API REST pour gérer les ingrédients (create, read, update, delete).",,,S2,Sprint 2,,sprint-2,Backend
+ST8,Sub-task,INV-BE-02: Real-time stock deduction,"Implémenter la logique de déduction automatique du stock après chaque commande (WebSocket).",,,S2,Sprint 2,,sprint-2,Backend
+ST9,Sub-task,INV-BE-03: Alert thresholds logic,"Ajouter des seuils critiques et déclencher des notifications en cas de niveau bas.",,,S2,Sprint 2,,sprint-2,Backend
+ST10,Sub-task,INV-FE-01: Inventory UI,"Créer l’interface de gestion du stock (formulaire, tableau).",,,S2,Sprint 2,,sprint-2,Frontend
+ST11,Sub-task,INV-FE-02: Real-time indicators,"Afficher les stocks en temps réel et les indicateurs d’état.",,,S2,Sprint 2,,sprint-2,Frontend
+ST12,Sub-task,INV-FE-03: Alert banners,"Afficher des alertes visuelles pour les stocks faibles.",,,S2,Sprint 2,,sprint-2,Frontend
+S3,Story,Inventory Monitoring & Alerts,"En tant que responsable cuisine, je veux visualiser les ingrédients à faible stock ou proches de la date limite pour les réapprovisionner à temps.",,E3,,Sprint 3,,sprint-3,
+ST13,Sub-task,INV3-BE-01: Add new fields,"Ajouter reorderThreshold et shelfLifeDays au schéma Ingredient.",,,S3,Sprint 3,1,sprint-3,Backend
+ST14,Sub-task,INV3-BE-02: Aggregation logic,"Calculer le % du stock et les jours restants avant péremption.",,,S3,Sprint 3,3,sprint-3,Backend
+ST15,Sub-task,INV3-BE-03: API /inventory/status,"Exposer un endpoint avec les alertes et niveaux critiques.",,,S3,Sprint 3,2,sprint-3,Backend
+ST16,Sub-task,INV3-FE-01: Inventory table,"Créer un composant tableau avec badges (vert, orange, rouge).",,,S3,Sprint 3,3,sprint-3,Frontend
+ST17,Sub-task,INV3-FE-02: Set alert dialog,"Permettre de modifier les seuils via un modal.",,,S3,Sprint 3,2,sprint-3,Frontend
+ST18,Sub-task,INV3-AL-01: Real-time/email alerts,"Mettre en place un push/notification en temps réel et par email.",,,S3,Sprint 3,3,sprint-3,Backend
+ST19,Sub-task,INV3-QA-01: Unit tests,"Créer des tests unitaires pour la logique d’alerte et d’agrégation.",,,S3,Sprint 3,3,sprint-3,QA
+S4,Story,Price Spike & Fraud Detection,"En tant qu’administrateur, je veux détecter les augmentations anormales de prix des fournisseurs pour identifier les erreurs ou fraudes potentielles.",,E4,,Sprint 4,,sprint-4,
+ST20,Sub-task,FD-01: Track price trends,"Suivre l’évolution des prix dans PriceHistory.",,,S4,Sprint 4,,sprint-4,Backend
+ST21,Sub-task,FD-02: Moving average & stddev,"Calculer la moyenne mobile et l’écart-type par ingrédient/fournisseur.",,,S4,Sprint 4,,sprint-4,Backend
+ST22,Sub-task,FD-03: Variance flagging,"Identifier les prix dépassant le priceVariancePct défini.",,,S4,Sprint 4,,sprint-4,Backend
+ST23,Sub-task,FD-04: Generate alerts,"Créer des alertes avec historique et contact fournisseur.",,,S4,Sprint 4,,sprint-4,Backend
+ST24,Sub-task,FD-05: Manual validation,"Permettre la validation manuelle et journalisation des cas suspects.",,,S4,Sprint 4,,sprint-4,Backend
